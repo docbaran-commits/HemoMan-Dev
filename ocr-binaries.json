@@ -1,0 +1,71 @@
+{
+  "title": "HemoMan OCR binary provenance",
+  "note": "Same-origin PP-OCR assets under public/ and src/vendor/. scripts/sync-ocr-assets.mjs copies PP-OCRv5 mobile models from vendor/ocr-models, refreshes ORT/OpenCV from locked npm packages, patches the Guten OCR detection threshold to 0.3, and checks SHA-256. Runtime loads use pins in src/lib/ocrIntegrity.ts (ORT via wasmBinary; models via blob URLs; OpenCV via verified script URL).",
+  "updated": "2026-12-21",
+  "packages": {
+    "onnxruntime-web": {
+      "version": "1.31.1",
+      "license": "MIT",
+      "role": "ONNX Runtime WebAssembly inference"
+    },
+    "@techstark/opencv-js": {
+      "version": "4.9.0-release.3",
+      "license": "Apache-2.0",
+      "role": "OpenCV.js for Paddle OCR line geometry"
+    },
+    "@gutenye/ocr-browser": {
+      "version": "1.4.9",
+      "license": "MIT",
+      "role": "PP-OCR browser OCR engine (v5 mobile models supplied by the app)"
+    },
+    "PP-OCRv5_mobile_det_onnx": {
+      "version": "PaddlePaddle/PP-OCRv5_mobile_det_onnx@e6f4fa85f00e168c862bc462aebca69eef9b3d3d",
+      "license": "Apache-2.0",
+      "role": "Official PP-OCRv5 mobile text detection ONNX"
+    },
+    "PP-OCRv5_mobile_rec_onnx": {
+      "version": "PaddlePaddle/PP-OCRv5_mobile_rec_onnx@ed152b8b495f84de93cda5709d768548a9127622",
+      "license": "Apache-2.0",
+      "role": "Official PP-OCRv5 mobile text recognition ONNX; dictionary extracted from inference.yml character_dict"
+    }
+  },
+  "assets": [
+    {
+      "path": "/ocr-models/PP-OCRv5_mobile_det_infer.onnx",
+      "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
+      "source": "vendor/ocr-models (PaddlePaddle/PP-OCRv5_mobile_det_onnx inference.onnx)"
+    },
+    {
+      "path": "/ocr-models/PP-OCRv5_mobile_rec_infer.onnx",
+      "sha256": "da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092",
+      "source": "vendor/ocr-models (PaddlePaddle/PP-OCRv5_mobile_rec_onnx inference.onnx)"
+    },
+    {
+      "path": "/ocr-models/ppocrv5_dict.txt",
+      "sha256": "17665d27ed39f0deb82007859992d626d3105d0ee4578c120b7c72138dc04d05",
+      "source": "vendor/ocr-models (character_dict from PP-OCRv5_mobile_rec inference.yml; no trailing newline so Guten OCR split keeps 18383 characters)"
+    },
+    {
+      "path": "/ort/ort-wasm-simd-threaded.wasm",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "source": "onnxruntime-web/dist"
+    },
+    {
+      "path": "/ort/ort-wasm-simd-threaded.mjs",
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "source": "onnxruntime-web/dist"
+    },
+    {
+      "path": "/vendor/opencv.js",
+      "sha256": "dae7d0cda3baa767ac088414de18916990b3b379ad9e0e5c577ea1e107a770e6",
+      "source": "@techstark/opencv-js/dist"
+    }
+  ],
+  "bundled": [
+    {
+      "path": "src/vendor/ort.wasm.bundle.min.mjs",
+      "sha256": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd",
+      "source": "onnxruntime-web/dist/ort.wasm.bundle.min.mjs (Vite alias)"
+    }
+  ]
+}
