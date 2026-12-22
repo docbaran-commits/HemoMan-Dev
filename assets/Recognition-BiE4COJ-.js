@@ -1,0 +1,1 @@
+export{t as Recognition}from"./Recognition-Bu-oYFpg.js";
