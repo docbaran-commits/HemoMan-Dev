@@ -1,7 +1,7 @@
 {
   "branch": "develop",
-  "commit": "73689170efa6ff03fbeede083968ed25362257f6",
-  "builtAt": "2026-12-22T04:20:31.685Z",
+  "commit": "ccb27472702585d1fc78acdece51003460b67799",
+  "builtAt": "2026-12-23T02:23:13.897Z",
   "base": "/HemoMan-Dev/",
-  "ocrPipeline": "PP-OCRv5 mobile · geometry + OCR Lab + labels + extract + interpret + report"
+  "ocrPipeline": "PP-OCRv5 mobile · geometry + OCR Lab + labels + extract + interpret + report + import"
 }
